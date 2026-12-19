@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { projectFileList, projectFiles } from './projectfiles.ts';
 import { chatProject, fenced, projectChatList, projectChatText, projectSiblings } from './projectcontext.ts';
-import { peersOf, startNoteFor, tellChat } from './overlap.ts';
+import { peersOf, startNoteFor, tellChat, postProjectNote } from './overlap.ts';
 import { type Ctx, LOCAL_CTX } from './ctx.ts';
 import { isMultiplayer, getPerson } from './people.ts';
 import { asPerson, getSettings, userName } from './settings.ts';
@@ -347,6 +347,15 @@ function dreamshiftToolDefs(taskId: string, outcome: () => ToolOutcome): ToolDef
       const sibling = siblings().find((chat) => chat.id === args.taskId) ?? peersOf(taskId).find((chat) => chat.id === args.taskId);
       if (!sibling) return text('This chat is not available: not in your project, and not a chat Dreamshift named to you as other work in progress.', true);
       return text(projectChatText(sibling, getEvents(sibling.id), args.query));
+    }),
+    def('post_to_chat', "Send a short reference note to a sibling chat in your own project. Does not wake the receiving agent. At most three notes per target per hour.", {
+      taskId: z.string().max(64).describe('Sibling chat ID from project_chats'),
+      text: z.string().trim().min(1).max(800).describe('Short factual note'),
+    }, async (args) => {
+      const sibling = siblings().find((chat) => chat.id === args.taskId);
+      if (!sibling) return text('Not sent: this chat is not available in your project.', true);
+      const result = postProjectNote(taskId, sibling.id, args.text);
+      return text(result.text, !result.ok);
     }),
     def('read_history', "Search or paginate through this chat's own full history (messages, cards, decision stack, tool calls, and commands), including older entries that were cut from a handover transcript. Returns bounded, secret-scrubbed entries.", {
       query: z.string().max(200).optional().describe('Optional search query; returns only entries containing all words (case-insensitive)'),
