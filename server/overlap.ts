@@ -21,7 +21,8 @@ import { type ChatEvent, type Task, DATA_DIR, getEvents, getTask, isHiddenTask, 
 import { type WorkInfo, cachedWorkInfo, hasWorkInfo, oneLine, pairKey, workInfo } from './streams.ts';
 import { gitOf, type GitPlace } from './gitplace.ts';
 import { readTextSafe } from './safefile.ts';
-import { fenced } from './projectcontext.ts';
+import { fenced, projectSiblings } from './projectcontext.ts';
+import { getSettings } from './settings.ts';
 import { clip } from '../web/imagerefs.ts';
 
 export const overlapOn = () => !/^(off|0|false|no)$/i.test(process.env.TASKDESK_OVERLAP ?? '');
@@ -519,6 +520,23 @@ export function tellChat(fromId: string, toId: string, text: string, now = Date.
   tell(to.id, tellNote(me, owners(liveOf(to, now)), text, nameOf));
   activity(to.id, 'overlap', `Note from another chat: ${oneLine(text, 240)}`, { ref: refOf(fromId) });
   return { ok: true, text: `Sent. The agent of “${to.title}” reads it at its next step${to.busy ? '' : ' (with its next turn; it is not working now)'}; its chat shows the note.` };
+}
+
+/** Project notes do not create overlap peer links or widen read_chat access. */
+export function postProjectNote(fromId: string, toId: string, message: string, now = Date.now()): { ok: boolean; text: string } {
+  const from = getTask(fromId);
+  const to = getTask(toId);
+  if (!from || !to || !watched(from) || !watched(to) ||
+      !projectSiblings(getSettings(from.owner ?? null).sidebar, from, [to]).length)
+    return { ok: false, text: 'Not sent: target is not an available project sibling.' };
+  const note = message.trim();
+  if (!note || note.length > 800) return { ok: false, text: 'Not sent: note must contain 1–800 characters.' };
+  const key = `${fromId}>${toId}`;
+  const times = (toldNotes.get(key) ?? []).filter((t) => now - t < 3600_000);
+  if (times.length >= TELL_PER_HOUR) return { ok: false, text: 'Not sent: hourly note limit reached.' };
+  tell(to.id, fenced(`project chat ${from.id}`, note));
+  toldNotes.set(key, [...times, now]);
+  return { ok: true, text: 'Sent to the project chat for its next step or turn; it was not woken.' };
 }
 
 let started = false;
