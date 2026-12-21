@@ -1,0 +1,43 @@
+TAP version 13
+# [mac] anns-mac asks to be paired (ann)
+# [mac] ann allowed anns-mac (nMac): its connection was waiting
+# [mac] vm is connected (ann)
+# Subtest: pair the Mac
+ok 1 - pair the Mac
+  ---
+  duration_ms: 178.937006
+  type: 'test'
+  ...
+# [mac channel] connected to ws+unix:///tmp/td-3455-55Cfuj/proxy.sock:
+# [3455] {"scenario":"S5-brief-blackhole","outcome":"hung","ms":200100,"detail":"mac procs=1"}
+# Subtest: S5 brief dead path (5 s), then it heals: no reconnect needed
+not ok 2 - S5 brief dead path (5 s), then it heals: no reconnect needed
+  ---
+  duration_ms: 200204.223462
+  type: 'test'
+  location: '/tmp/claude-0/s/268400060674/scratchpad/repro3455/faults.test.ts:137:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected "actual" to be strictly unequal to:
+    
+    'hung'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'hung'
+  actual: 'hung'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/claude-0/s/268400060674/scratchpad/repro3455/faults.test.ts:139:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# [mac] vm disconnected
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 201124.527186

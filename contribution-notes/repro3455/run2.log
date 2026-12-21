@@ -1,0 +1,77 @@
+TAP version 13
+# [mac] anns-mac asks to be paired (ann)
+# [mac] ann allowed anns-mac (nMac): its connection was waiting
+# [mac] vm is connected (ann)
+# Subtest: pair the Mac
+ok 1 - pair the Mac
+  ---
+  duration_ms: 111.819631
+  type: 'test'
+  ...
+# [mac channel] connected to ws+unix:///tmp/td-3455-953BLD/proxy.sock:
+# [3455] {"scenario":"S0-healthy","outcome":"answered","ms":101,"detail":""}
+# Subtest: S0 healthy channel: answered
+ok 2 - S0 healthy channel: answered
+  ---
+  duration_ms: 203.484506
+  type: 'test'
+  ...
+# [mac] vm disconnected
+# [3455] {"scenario":"S1-drop-reconnect","outcome":"ended","ms":101,"detail":"The computer went offline while it ran.\\nexit code=1 signal=null"}
+# Subtest: S1 drop without close frame (network change), quick reconnect
+ok 3 - S1 drop without close frame (network change), quick reconnect
+  ---
+  duration_ms: 152.761743
+  type: 'test'
+  ...
+# [mac] vm is connected (ann)
+# [mac channel] connected to ws+unix:///tmp/td-3455-953BLD/proxy.sock:
+# [mac] vm disconnected
+# [3455] {"scenario":"S2-blackhole","outcome":"ended","ms":100030,"detail":"The computer went offline while it ran.\\nexit code=1 signal=null"}
+# Subtest: S2 dead path both ways (sleep / Wi-Fi gone), path comes back later
+ok 4 - S2 dead path both ways (sleep / Wi-Fi gone), path comes back later
+  ---
+  duration_ms: 101998.182548
+  type: 'test'
+  ...
+# [mac] vm is connected (ann)
+# [mac channel] connected to ws+unix:///tmp/td-3455-953BLD/proxy.sock:
+# [mac] vm disconnected
+# [3455] {"scenario":"S3-drop-down","outcome":"ended","ms":149978,"detail":"The computer went offline while it ran.\\nexit code=1 signal=null"}
+# Subtest: S3 server->Mac bytes lost, Mac->server still flows
+ok 5 - S3 server->Mac bytes lost, Mac->server still flows
+  ---
+  duration_ms: 153960.739246
+  type: 'test'
+  ...
+# [mac] vm is connected (ann)
+# [mac channel] connected to ws+unix:///tmp/td-3455-953BLD/proxy.sock:
+# [mac] vm disconnected
+# [3455] {"scenario":"S4-drop-up","outcome":"ended","ms":99972,"detail":"The computer went offline while it ran.\\nexit code=1 signal=null"}
+# Subtest: S4 Mac->server bytes lost, server->Mac still flows
+ok 6 - S4 Mac->server bytes lost, server->Mac still flows
+  ---
+  duration_ms: 152046.357663
+  type: 'test'
+  ...
+# [mac] vm is connected (ann)
+# [mac channel] connected to ws+unix:///tmp/td-3455-953BLD/proxy.sock:
+# Subtest: /tmp/claude-0/s/268400060674/scratchpad/repro3455/faults.test.ts
+not ok 1 - /tmp/claude-0/s/268400060674/scratchpad/repro3455/faults.test.ts
+  ---
+  duration_ms: 600009.812011
+  type: 'test'
+  location: '/tmp/claude-0/s/268400060674/scratchpad/repro3455/faults.test.ts:1:1'
+  failureType: 'testTimeoutFailure'
+  error: 'test timed out after 600000ms'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 0
+# cancelled 1
+# skipped 0
+# todo 0
+# duration_ms 600017.976135

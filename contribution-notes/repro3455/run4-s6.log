@@ -1,0 +1,28 @@
+TAP version 13
+# [mac] anns-mac asks to be paired (ann)
+# [mac] ann allowed anns-mac (nMac): its connection was waiting
+# [mac] vm is connected (ann)
+# Subtest: pair the Mac
+ok 1 - pair the Mac
+  ---
+  duration_ms: 199.480465
+  type: 'test'
+  ...
+# [mac channel] connected to ws+unix:///tmp/td-3455-xOco0P/proxy.sock:
+# [3455] {"scenario":"S6-brief-stall","outcome":"answered","ms":5029,"detail":""}
+# Subtest: S6 brief stall (5 s) with bytes buffered like real TCP, then it heals
+ok 2 - S6 brief stall (5 s) with bytes buffered like real TCP, then it heals
+  ---
+  duration_ms: 5131.178237
+  type: 'test'
+  ...
+# [mac] vm disconnected
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6030.23368
